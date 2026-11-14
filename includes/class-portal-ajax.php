@@ -205,11 +205,31 @@ class Max_Store_Portal_Ajax {
         $low_stock = $wpdb->get_var( $wpdb->prepare("SELECT COUNT(id) FROM {$wpdb->prefix}max_store_inventory WHERE store_id = %d AND custom_stock IS NOT NULL AND custom_stock < 5", $store_id) );
         $this->send_json(true, ['revenue' => wc_price($revenue?:0), 'orders' => (int)$orders, 'low_stock' => (int)$low_stock, 'store_name' => get_term($store_id)->name]);
     }
+    /**
+     * The orders of the caller's own store.
+     *
+     * Until 2.1.1 this asked WooCommerce for orders with a taxonomy query. WooCommerce's
+     * current order storage ignores that part of the query, so every vendor was shown every
+     * order on the site, with the customer's name and the total. Now the store's own list of
+     * objects is the filter, and each order is checked again before it is shown.
+     * See docs/KNOWN-ISSUES.md, "Closed in 2.1.1", and issue 11 for what is still open.
+     */
     public function get_orders() {
-        $store_id = $this->verify_request(); $page = isset($_POST['page'])?absint($_POST['page']):1;
-        $results = wc_get_orders(['limit'=>20,'page'=>$page,'paginate'=>true,'tax_query'=>[['taxonomy'=>MAXSTORE_TAXONOMY,'field'=>'term_id','terms'=>$store_id]]]);
-        $data=[]; foreach($results->orders as $o) $data[]=['id'=>$o->get_id(),'number'=>$o->get_order_number(),'status'=>wc_get_order_status_name($o->get_status()),'status_slug'=>$o->get_status(),'total'=>$o->get_formatted_order_total(),'date'=>$o->get_date_created()->date('M j, Y'),'customer'=>$o->get_formatted_billing_full_name()];
-        $this->send_json(true, ['rows'=>$data,'total_pages'=>$results->max_num_pages,'current_page'=>$page]);
+        $store_id = $this->verify_request();
+        $page     = isset( $_POST['page'] ) ? max( 1, absint( $_POST['page'] ) ) : 1;
+        $ids      = get_objects_in_term( $store_id, MAXSTORE_TAXONOMY );
+        $ids      = is_wp_error( $ids ) ? [] : array_map( 'intval', $ids );
+        $data     = [];
+        $pages    = 0;
+        if ( ! empty( $ids ) ) {
+            $results = wc_get_orders( [ 'limit' => 20, 'page' => $page, 'paginate' => true, 'type' => 'shop_order', 'post__in' => $ids ] );
+            $pages   = $results->max_num_pages;
+            foreach ( $results->orders as $o ) {
+                if ( ! Max_Store_Helpers::can_manage_object( $o->get_id() ) ) continue;
+                $data[] = ['id'=>$o->get_id(),'number'=>$o->get_order_number(),'status'=>wc_get_order_status_name($o->get_status()),'status_slug'=>$o->get_status(),'total'=>$o->get_formatted_order_total(),'date'=>$o->get_date_created()->date('M j, Y'),'customer'=>$o->get_formatted_billing_full_name()];
+            }
+        }
+        $this->send_json( true, [ 'rows' => $data, 'total_pages' => $pages, 'current_page' => $page ] );
     }
     public function get_settings() {
         $store_id = $this->verify_request('manage_team');
@@ -258,12 +278,44 @@ class Max_Store_Portal_Ajax {
         $uid=wp_create_user($e,$_POST['password'],$e); if(is_wp_error($uid)) $this->send_json(false,'Error');
         wp_update_user(['ID'=>$uid,'display_name'=>sanitize_text_field($_POST['name']),'role'=>'max_store_manager']); wp_set_object_terms($uid,[$store_id],MAXSTORE_TAXONOMY); $this->send_json(true,'Added');
     }
+    /**
+     * Remove a manager from the caller's own store.
+     *
+     * Until 2.1.1 this deleted any user who was not a store owner, an administrator included,
+     * together with that user's posts. Now the target must hold the manager role and no other,
+     * and must belong to the caller's store; anything they created goes to the owner.
+     * See docs/KNOWN-ISSUES.md, "Closed in 2.1.1", and issue 4 for what this check cannot see.
+     */
     public function delete_team_member() {
-        $store_id=$this->verify_request('manage_team'); $tid=absint($_POST['user_id']); $u=get_userdata($tid); 
-        if(!$u || $tid==get_current_user_id() || in_array('max_store_owner',$u->roles)) $this->send_json(false,'Error');
-        wp_delete_user($tid); $this->send_json(true,'Removed');
+        $store_id = $this->verify_request( 'manage_team' );
+        $tid      = isset( $_POST['user_id'] ) ? absint( $_POST['user_id'] ) : 0;
+        $u        = $tid ? get_userdata( $tid ) : false;
+        if ( ! $u || $tid === get_current_user_id() ) $this->send_json( false, 'Error' );
+        if ( array_values( (array) $u->roles ) !== [ 'max_store_manager' ] ) $this->send_json( false, 'Error' );
+        $their_stores = wp_get_object_terms( $tid, MAXSTORE_TAXONOMY, [ 'fields' => 'ids' ] );
+        if ( is_wp_error( $their_stores ) || ! in_array( (int) $store_id, array_map( 'intval', $their_stores ), true ) ) $this->send_json( false, 'Error' );
+        require_once ABSPATH . 'wp-admin/includes/user.php';
+        wp_delete_user( $tid, get_current_user_id() );
+        $this->send_json( true, 'Removed' );
     }
-    public function update_order_status() { $this->verify_request(); $order=wc_get_order(intval($_POST['order_id'])); if($order) { $order->update_status(sanitize_text_field($_POST['status']),'Portal Update'); $this->send_json(true,'Updated'); } }
+    /**
+     * Change the status of an order of the caller's own store.
+     *
+     * Until 2.1.1 this changed any order on the site to any status. Now the order must
+     * belong to the caller's store, and the status must be one the portal offers.
+     * See docs/KNOWN-ISSUES.md, "Closed in 2.1.1".
+     */
+    public function update_order_status() {
+        $this->verify_request();
+        $order_id = isset( $_POST['order_id'] ) ? absint( $_POST['order_id'] ) : 0;
+        $status   = isset( $_POST['status'] ) ? sanitize_key( wp_unslash( $_POST['status'] ) ) : '';
+        if ( ! $order_id || ! Max_Store_Helpers::can_manage_object( $order_id ) ) $this->send_json( false, 'Access Denied' );
+        if ( ! in_array( $status, [ 'processing', 'completed', 'on-hold', 'cancelled' ], true ) ) $this->send_json( false, 'Invalid status' );
+        $order = wc_get_order( $order_id );
+        if ( ! $order ) $this->send_json( false, 'Order not found' );
+        $order->update_status( $status, 'Portal Update' );
+        $this->send_json( true, 'Updated' );
+    }
     public function request_store_closure() { update_term_meta($this->verify_request('manage_team'),'store_status','closure_requested'); $this->send_json(true,'Requested'); }
 }
 new Max_Store_Portal_Ajax();

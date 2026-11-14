@@ -1,0 +1,7 @@
+{
+  "steps": [
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" }, "options": { "activate": true } },
+    { "step": "activatePlugin", "pluginPath": "max-store/max-store.php" },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; update_option('permalink_structure', '/%postname%/'); flush_rewrite_rules(); $p = new WC_Product_Simple(); $p->set_name('Platform Product'); $p->set_regular_price('10'); $p->save();" }
+  ]
+}
