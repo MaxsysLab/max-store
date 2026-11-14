@@ -1,0 +1,387 @@
+/* =========================================
+   MAX STORE PORTAL STYLES (v3.0 Responsive)
+   ========================================= */
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-body: #f3f4f6;
+    --bg-white: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --danger: #ef4444;
+    --success: #10b981;
+}
+
+[x-cloak] { display: none !important; }
+
+/* Global Reset */
+html { font-size: 16px; box-sizing: border-box; }
+*, *:before, *:after { box-sizing: inherit; }
+
+body.page-template-portal-canvas {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    color: var(--text-main);
+    background: var(--bg-body);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* --- LAYOUT --- */
+.max-store-wrapper { 
+    display: flex; 
+    height: 100vh; 
+    overflow: hidden; 
+    width: 100vw; 
+}
+
+.max-store-sidebar { 
+    width: 17rem; /* ~272px */
+    background: #111827; 
+    color: white; 
+    display: flex; 
+    flex-direction: column; 
+    flex-shrink: 0; 
+    z-index: 50;
+    transition: all 0.3s ease;
+}
+
+.max-store-content { 
+    flex: 1; 
+    padding: 2rem; 
+    overflow-y: auto; 
+    position: relative; 
+    width: 100%;
+}
+
+/* --- SIDEBAR & NAV --- */
+.brand { 
+    padding: 1.25rem; 
+    border-bottom: 1px solid #374151; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; /* Pushes hamburger to right */
+    gap: 0.75rem; 
+    min-height: 4.5rem;
+}
+
+.brand-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand img { 
+    width: 2rem; 
+    height: 2rem; 
+    border-radius: 50%; 
+    object-fit: cover; 
+    background: #374151; 
+}
+
+.brand h2 { 
+    margin: 0; 
+    font-size: 1rem; 
+    font-weight: 600; 
+    color: white; 
+    line-height: 1.2;
+}
+
+/* Toggle Button (Hidden on Desktop) */
+.mobile-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 0.25rem;
+      width: 40px; 
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mobile-toggle .dashicons {
+    font-size: 1.75rem;
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+.store-nav { 
+    padding: 1rem; 
+    flex: 1; 
+    overflow-y: auto; 
+}
+
+.nav-item { 
+    display: flex; 
+    align-items: center; 
+    gap: 0.75rem; 
+    width: 100%; 
+    padding: 0.75rem 1rem; 
+    color: #9ca3af; 
+    background: none; 
+    border: none; 
+    cursor: pointer; 
+    border-radius: 0.375rem; 
+    font-size: 0.9375rem; 
+    text-decoration: none; 
+    transition: 0.2s; 
+    text-align: left; 
+    margin-bottom: 0.25rem;
+}
+
+.nav-item:hover { background: rgba(255,255,255,0.05); color: white; }
+.nav-item.active { background: var(--primary); color: white; font-weight: 500; }
+.nav-item .dashicons { font-size: 1.125rem; width: 1.25rem; height: 1.25rem; display: flex; align-items: center; justify-content: center; }
+.logout-link { margin-top: auto; color: var(--danger) !important; }
+
+/* --- AUTH PAGES (LOGIN/REGISTER) --- */
+/* Fix for "80% visibility" issue: Use max-width and margins properly */
+.max-store-login-wrapper, .max-store-registration-wrapper {
+    background: #ffffff;
+    width: 100%;
+    max-width: 28rem; /* ~450px */
+    margin: 4rem auto;
+    padding: 2rem; /* Reduced padding for mobile */
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+}
+
+.max-store-login-wrapper h2, .max-store-registration-wrapper h2 {
+    text-align: center; 
+    margin-bottom: 1.5rem; 
+    font-size: 1.5rem; 
+    color: var(--text-main);
+    line-height: 1.3;
+}
+
+/* --- DASHBOARD ELEMENTS --- */
+.content-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 2rem; 
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    gap: 1rem;
+}
+.content-header h1 { margin: 0; font-size: 1.75rem; }
+
+.stats-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); 
+    gap: 1.5rem; 
+    margin-bottom: 2rem; 
+}
+
+.stat-card { 
+    background: var(--bg-white); 
+    padding: 1.5rem; 
+    border-radius: 0.5rem; 
+    border: 1px solid var(--border); 
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05); 
+}
+.stat-card h3 { margin: 0 0 0.5rem 0; font-size: 0.875rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-card .value { font-size: 1.75rem; font-weight: 700; color: var(--text-main); word-break: break-all; }
+
+/* --- TABLES --- */
+.table-responsive { 
+    background: var(--bg-white); 
+    border-radius: 0.5rem; 
+    border: 1px solid var(--border); 
+    overflow-x: auto; /* Crucial for mobile tables */
+    -webkit-overflow-scrolling: touch;
+}
+
+.portal-table { width: 100%; border-collapse: collapse; min-width: 37.5rem; /* 600px min width to force scroll */ }
+.portal-table th { background: #f9fafb; text-align: left; padding: 0.75rem 1.25rem; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--border); }
+.portal-table td { padding: 0.875rem 1.25rem; border-bottom: 1px solid #f3f4f6; vertical-align: middle; }
+.product-row-flex { display: flex; align-items: center; gap: 0.75rem; }
+.product-thumb { width: 2.5rem; height: 2.5rem; border-radius: 0.25rem; object-fit: cover; background: #f3f4f6; border: 1px solid var(--border); }
+
+/* --- COMPONENTS --- */
+.btn { 
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+    padding: 0.625rem 1.25rem; 
+    border-radius: 0.375rem; 
+    font-size: 0.95rem; 
+    font-weight: 500; 
+    cursor: pointer; 
+    border: 1px solid transparent; 
+    transition: 0.2s; 
+    text-decoration: none; 
+    line-height: 1.2;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary { background: white; border-color: var(--border); color: var(--text-main); }
+.btn-sm { padding: 0.35rem 0.75rem; font-size: 0.85rem; }
+.btn-danger { background: #fee2e2; color: #991b1b; border: none; }
+
+/* --- FORMS --- */
+.form-group { margin-bottom: 1.25rem; }
+.form-group label, .max-store-form label, .woocommerce-form-row label { 
+    display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.9rem; color: var(--text-main); 
+}
+
+/* Inputs */
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], 
+select, textarea, .woocommerce-Input, #user_login, #user_pass {
+    width: 100%; 
+    padding: 0.75rem; 
+    border: 1px solid var(--border); 
+    border-radius: 0.375rem; 
+    font-size: 1rem; /* 16px prevents iOS zoom on focus */
+    background: #fff;
+    box-sizing: border-box;
+    margin-bottom: 0.5rem;
+    max-width: 100%;
+}
+
+input:focus, select:focus, textarea:focus { 
+    border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); 
+}
+
+/* Submit Buttons */
+input[type="submit"], button[type="submit"], .woocommerce-Button {
+    width: 100%; 
+    background: var(--primary) !important; 
+    color: white !important; 
+    padding: 0.75rem !important; 
+    border: none !important; 
+    border-radius: 0.375rem !important; 
+    cursor: pointer; 
+    font-weight: 600; 
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+/* --- MODAL --- */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal-box { 
+    background: white; 
+    width: 100%; 
+    max-width: 32rem; 
+    border-radius: 0.75rem; 
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); 
+    overflow: hidden; 
+    display: flex; 
+    flex-direction: column; 
+    max-height: 90vh; 
+}
+.modal-header { padding: 1.25rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; }
+.modal-body { padding: 1.5rem; overflow-y: auto; }
+.modal-footer { padding: 1.25rem; background: #f9fafb; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 0.75rem; }
+.close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); padding: 0 0.5rem; }
+
+/* --- TOAST --- */
+.toast-container { position: fixed; top: 20px; right: 20px; z-index: 200; width: 90%; max-width: 20rem; }
+.toast { padding: 0.75rem 1.5rem; border-radius: 0.375rem; color: white; margin-bottom: 0.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); animation: slideIn 0.3s ease; font-size: 0.9rem; }
+.toast-success { background: var(--success); }
+.toast-error { background: var(--danger); }
+@keyframes slideIn { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* --- WOOCOMMERCE ACCOUNT --- */
+.woocommerce-account .woocommerce {
+    max-width: 68rem; margin: 2.5rem auto; background: white; border-radius: 0.75rem; 
+    border: 1px solid var(--border); display: flex; overflow: hidden;
+}
+.woocommerce-account .woocommerce-MyAccount-navigation {
+    width: 16rem; background: #f9fafb; border-right: 1px solid var(--border); padding: 1.5rem 0; flex-shrink: 0;
+}
+.woocommerce-account .woocommerce-MyAccount-navigation ul { list-style: none; padding: 0; margin: 0; }
+.woocommerce-account .woocommerce-MyAccount-navigation li a {
+    display: block; padding: 0.75rem 1.5rem; color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; border-left: 3px solid transparent;
+}
+.woocommerce-account .woocommerce-MyAccount-navigation li.is-active a {
+    background: #eff6ff; color: var(--primary); border-left: 3px solid var(--primary);
+}
+.woocommerce-account .woocommerce-MyAccount-content { flex: 1; padding: 2.5rem; width: auto; float: none; }
+
+/* =========================================
+   RESPONSIVE (MOBILE) STYLES
+   ========================================= */
+@media (max-width: 768px) {
+    .max-store-wrapper { 
+        flex-direction: column; 
+        height: auto; 
+        min-height: 100vh;
+        overflow-y: auto; /* Allow window scroll on mobile */
+    }
+
+    /* Sidebar becomes Top Bar */
+    .max-store-sidebar { 
+        width: 100%; 
+        height: auto; 
+        position: sticky; 
+        top: 0; 
+        z-index: 100;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+
+    .brand {
+        padding: 0.75rem 1rem;
+        min-height: 3.5rem;
+    }
+
+    .mobile-toggle { 
+        display: block; 
+    }
+
+    /* Navigation Menu Toggle */
+    .store-nav { 
+        display: none; /* Hidden by default */
+        background: #111827; 
+        border-top: 1px solid #374151; 
+        padding: 0.5rem;
+    }
+    
+    /* Alpine will toggle this class */
+    .store-nav.open { 
+        display: block; 
+        animation: slideDown 0.2s ease-out;
+    }
+
+    .max-store-content { 
+        padding: 1.5rem 1rem; 
+        overflow: visible; 
+        height: auto;
+    }
+
+    /* Auth Pages Mobile Tweaks */
+    .max-store-login-wrapper, .max-store-registration-wrapper {
+        margin: 2rem 1rem;
+        width: auto; /* Allow full width minus margin */
+        padding: 1.5rem;
+    }
+
+    /* WooCommerce Account Stacking */
+    .woocommerce-account .woocommerce { 
+        flex-direction: column; 
+        margin: 1rem; 
+    }
+    .woocommerce-account .woocommerce-MyAccount-navigation { 
+        width: 100%; 
+        border-right: none; 
+        border-bottom: 1px solid var(--border); 
+        padding: 0.5rem 0;
+    }
+    .woocommerce-account .woocommerce-MyAccount-navigation li a {
+        padding: 0.75rem 1.25rem;
+    }
+    .woocommerce-account .woocommerce-MyAccount-content {
+        padding: 1.5rem;
+    }
+    
+    /* Form inputs fix for small screens */
+    .form-group input, input {
+        font-size: 16px; /* Prevents zoom */
+    }
+}
+
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
