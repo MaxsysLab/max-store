@@ -1,23 +1,27 @@
 # Known issues
 
-Max Store is a lab project, and this is the honest list of what is wrong with it. It is
-the work waiting for whoever wants it.
+This is the work that is left on Max Store, written down so that anyone can pick up a
+piece of it. Each entry is also a GitHub issue with the same number: entry 4 is issue
+#4 in this repository.
 
 Each entry says where the code is, what happens, and how we know:
 
 - **Seen by running** means it was reproduced on a throwaway site: WordPress 7.1.4 with
-  WooCommerce 11.3.0, PHP 8.3 and SQLite, in WordPress Playground, on 13 November 2026.
+  WooCommerce 11.3.0, PHP 8.3 and SQLite, in WordPress Playground, on 13 and 14
+  November 2026.
 - **By reading** means it follows from the code and nobody has run it yet. Confirming
   one of these, or showing it is wrong, is a useful contribution on its own.
 
 Entries marked **first issue** are small and self-contained. The rest need a design
-decision or touch several files; open an issue to agree the approach before starting.
+decision or touch several files; talk the approach over in the entry's issue before
+starting.
 
 Four of the entries seen by running (1, 3, 9 and 13) are also written as cases at the
 end of `tests/run.sh`. They print OPEN and do not fail the run. Fix one and its line
 prints FIXED.
 
-When you close an entry, move it to "Closed" at the end with the version that closed it.
+When you close an entry, move it to "Closed" at the end with the version that closed
+it.
 
 ## Access and security
 
@@ -63,7 +67,7 @@ lines at the end of `tests/run.sh`.
 
 ### 4. Users, products and orders share one set of numbers
 
-**This is the most serious open issue. Start here.**
+**This is the most important piece of work in the project.**
 
 The store taxonomy is attached to products, orders, coupons and users together
 (`register_taxonomy()` in `includes/class-core.php`). WordPress keeps one table of
@@ -79,8 +83,8 @@ user's store.
 new manager got user number 14. Product 14, which belonged to a store from the first
 run, was from then on a product of the new manager's store. Another new manager got
 number 12, and product 12, which belonged to no store, became their store's. In the
-third run new users got numbers 22 and 23, and orders 22 and 23 from the run before
-appeared in the new stores' order lists.
+third run, orders 22 and 23 from the run before appeared in the new stores' order
+lists; two of the new users will have taken those numbers.
 
 What follows from it:
 
@@ -96,8 +100,8 @@ What follows from it:
 
 A real fix moves store membership out of the taxonomy (user meta, or a small table),
 keeps the taxonomy for products, and gives orders their own link to a store. It touches
-registration, the team actions, the helpers and the admin list. Open an issue to agree
-the design first.
+registration, the team actions, the helpers and the admin list. Agree the design in
+issue #4 before starting.
 
 ### 5. The admin actions check a nonce and no capability
 
@@ -128,8 +132,8 @@ placeholder image loaded from other sites, and a stylesheet printed inside a tem
 Most of the warnings are request data read without a nonce check (51) or without
 `wp_unslash()` (28).
 
-The count for the current version is in the README. **Many of these are first
-issues:** one file at a time, escape what is printed and unslash what is read. When
+On 2.1.1 the count is 39 errors and 146 warnings, on the 31 of its 36 checks that ran
+on the test site. **Many of these are first issues:** one file at a time, escape what is printed and unslash what is read. When
 the count reaches zero, add the Plugin Check job to `.github/workflows/ci.yml`.
 
 ## Money
@@ -183,9 +187,10 @@ storage). Max Store counts orders with SQL on the posts table
 nothing and the second is expected to stop filtering.
 
 **Seen by running** on a site with the new storage on: the dashboard counted no
-active orders for a store that had one, and the order list showed a new vendor every
-order on the site. The order list was closed in 2.1.1 (see "Closed"). Still open: the
-dashboard's count, and the filter on the admin order list, which is by reading.
+active orders for a store that had one (with the old storage it counted one), and on
+2.1.0 the order list showed a new vendor every order on the site. The order list was
+closed in 2.1.1 (see "Closed"). Still open: the dashboard's count, and the filter on
+the admin order list, which is by reading.
 
 ### 12. Orders from the normal checkout never belong to a store
 

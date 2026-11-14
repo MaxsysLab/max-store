@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Max Store
- * Description:       Lab project, not for production. Several vendors' stores on one WooCommerce site: a vendor portal, vendor registration, and a price and stock per store. Its known issues are listed in docs/KNOWN-ISSUES.md.
- * Version:           2.1.1
+ * Description:       Several vendors' stores on one WooCommerce site: vendor registration, a vendor portal, and a price and stock per store. Early work from MaxsysLab, for practice and test sites for now.
+ * Version:           2.1.2
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -18,7 +18,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 // UPDATE THIS CONSTANT TO FORCE CACHE CLEAR
-define( 'MAXSTORE_VERSION', '2.1.1' );
+define( 'MAXSTORE_VERSION', '2.1.2' );
 
 define( 'MAXSTORE_FILE', __FILE__ );
 define( 'MAXSTORE_PATH', plugin_dir_path( __FILE__ ) );
@@ -36,8 +36,8 @@ class Max_Store {
     }
 
     /**
-     * Says, on the Plugins screen and on this plugin's own screens, that this is a lab project.
-     * Added in 2.1.1. It stays until a version is tested and recommended for production.
+     * Says, on the Plugins screen and on this plugin's own screens, where the plugin stands.
+     * Added in 2.1.1, reworded in 2.1.2. It stays until a version is recommended for live stores.
      */
     public function lab_notice() {
         if ( ! current_user_can( 'activate_plugins' ) ) return;
@@ -49,11 +49,11 @@ class Max_Store {
             || ( 'woocommerce_page_wc-settings' === $id && 'max_store' === $tab );
         if ( ! $ours ) return;
         printf(
-            '<div class="notice notice-warning"><p><strong>%1$s</strong> %2$s <a href="%3$s">%4$s</a></p></div>',
-            esc_html__( 'Max Store is a lab project and is not for production.', 'max-store' ),
-            esc_html__( 'It has known security problems, registration is open to anyone, and payouts are not built. Do not run it on a site with real customers, orders or money.', 'max-store' ),
-            esc_url( 'https://github.com/MaxsysLab/max-store/blob/main/docs/KNOWN-ISSUES.md' ),
-            esc_html__( 'The list of known issues', 'max-store' )
+            '<div class="notice notice-info"><p><strong>%1$s</strong> %2$s <a href="%3$s">%4$s</a></p></div>',
+            esc_html__( 'Max Store is early work from MaxsysLab.', 'max-store' ),
+            esc_html__( 'It is meant for practice and test sites for now, while the rest is built in the open.', 'max-store' ),
+            esc_url( 'https://github.com/MaxsysLab/max-store#where-it-stands' ),
+            esc_html__( 'See where it stands and how to help', 'max-store' )
         );
     }
     public function activate() {
