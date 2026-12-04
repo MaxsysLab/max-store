@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Max Store
  * Description:       Several vendors' stores on one WooCommerce site: vendor registration, a vendor portal, and a price and stock per store. Early work from MaxsysLab, for practice and test sites for now.
- * Version:           2.1.2
+ * Version:           2.1.3
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -18,7 +18,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 // UPDATE THIS CONSTANT TO FORCE CACHE CLEAR
-define( 'MAXSTORE_VERSION', '2.1.2' );
+define( 'MAXSTORE_VERSION', '2.1.3' );
 
 define( 'MAXSTORE_FILE', __FILE__ );
 define( 'MAXSTORE_PATH', plugin_dir_path( __FILE__ ) );

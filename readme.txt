@@ -2,7 +2,7 @@
 Tags: woocommerce, multi-vendor, vendor management, inventory, store management
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -106,6 +106,9 @@ Terms: https://stripe.com/legal
 Privacy: https://stripe.com/privacy
 
 == Changelog ==
+
+= 2.1.3 =
+* Added this readme.txt in the WordPress plugin directory's format. No change to how the plugin works.
 
 = 2.1.2 =
 * Updated the plugin's admin notice and description to clarify that Max Store is early work intended for practice and test sites.

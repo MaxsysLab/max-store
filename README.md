@@ -37,7 +37,7 @@ if you only want to look around.
 
 ## Where it stands
 
-Version 2.1.2. On a practice site the first walk works today: the plugin activates, a
+Version 2.1.3. On a practice site the first walk works today: the plugin activates, a
 vendor registers and reaches the portal, adds products, adds and removes a manager, and
 changes the status of an order that belongs to the store. Forty automated checks cover
 who may do what in the portal, and they pass with both of the ways WooCommerce stores
@@ -61,7 +61,7 @@ you find. That is a contribution too.
 Everything that is left is written up, one piece at a time, in the
 [issues](https://github.com/MaxsysLab/max-store/issues) and in
 [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md). Each one says where the code is and what
-happens. Eight are marked as good first issues: small and self-contained. The three
+happens. Seven are marked as good first issues: small and self-contained. The three
 repairs already made in 2.1.1 are there as worked examples of the pattern we like:
 reproduce it, write the test that fails, make the small change.
 
@@ -100,6 +100,10 @@ portal is one page that talks to `admin-ajax.php`.
 
 ## Changes
 
+- **2.1.3** (December 2026). A `readme.txt` in the WordPress plugin directory's format,
+  the first contribution from outside the lab
+  ([pull request 20](https://github.com/MaxsysLab/max-store/pull/20)). No change to how
+  the plugin works.
 - **2.1.2** (November 2026). Words only: the notice shown in the admin and the plugin's
   description now say plainly that this is early work for practice and test sites.
 - **2.1.1** (November 2026). First public version. Three repairs in the portal, each
