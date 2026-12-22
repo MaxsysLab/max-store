@@ -107,7 +107,9 @@ portal is one page that talks to `admin-ajax.php`.
 
 - **2.1.3** (December 2026). A `readme.txt` in the WordPress plugin directory's format,
   the first contribution from outside the lab
-  ([pull request 20](https://github.com/MaxsysLab/max-store/pull/20)). No change to how
+  ([pull request 20](https://github.com/MaxsysLab/max-store/pull/20)). The practice-site
+  steps start from a clone, the test script runs on a new site, the plugin links back
+  here, and the downloaded ZIP leaves the known issues list to GitHub. No change to how
   the plugin works.
 - **2.1.2** (November 2026). Words only: the notice shown in the admin and the plugin's
   description now say plainly that this is early work for practice and test sites.

@@ -1,6 +1,7 @@
 <?php
 /**
  * Plugin Name:       Max Store
+ * Plugin URI:        https://github.com/MaxsysLab/max-store
  * Description:       Several vendors' stores on one WooCommerce site: vendor registration, a vendor portal, and a price and stock per store. Early work from MaxsysLab, for practice and test sites for now.
  * Version:           2.1.3
  * Requires at least: 6.5

@@ -44,7 +44,7 @@ Some features are incomplete or have not been fully tested. In particular, order
 6. Vendors can register through the Vendor Register page.
 7. Site administrators can view and manage stores under WooCommerce > Max Stores.
 
-Newly registered stores are pending approval by default unless automatic approval has been enabled in the plugin configuration.
+Newly registered stores are pending approval by default unless automatic approval has been enabled in the plugin configuration. Today pending is only a label: a pending vendor can already use the portal.
 
 == Frequently Asked Questions ==
 
@@ -62,7 +62,7 @@ Vendors can use the Vendor Register page created during plugin activation. The r
 
 = How are new stores approved? =
 
-New stores are pending by default. An administrator can review and approve stores under WooCommerce > Max Stores.
+New stores are pending by default. An administrator can review and approve stores under WooCommerce > Max Stores. Today pending is only a label: a pending vendor can already use the portal.
 
 = Does Max Store process payments or vendor payouts? =
 
@@ -105,10 +105,19 @@ Service: https://stripe.com/
 Terms: https://stripe.com/legal
 Privacy: https://stripe.com/privacy
 
+== Help and contributing ==
+
+Found a bug, have a question, or want to help finish it? The code, the issues and the contributing guide are at https://github.com/MaxsysLab/max-store
+
+The known issues are written up at https://github.com/MaxsysLab/max-store/blob/main/docs/KNOWN-ISSUES.md. If you find a security problem that is not listed there, please tell us privately first: security@maxsys.org
+
 == Changelog ==
 
 = 2.1.3 =
-* Added this readme.txt in the WordPress plugin directory's format. No change to how the plugin works.
+* Added this readme.txt in the WordPress plugin directory's format.
+* Added a link to the project on the Plugins screen, and where to get help.
+* The downloaded ZIP no longer carries the known issues list; it is on GitHub.
+* No change to how the plugin works.
 
 = 2.1.2 =
 * Updated the plugin's admin notice and description to clarify that Max Store is early work intended for practice and test sites.
