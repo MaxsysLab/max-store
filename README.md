@@ -24,7 +24,8 @@ npx @wp-playground/cli server --port 9400 \
 ```
 
 Clone it rather than downloading the ZIP from GitHub's Code button: the ZIP holds the
-plugin only, without the files that set up the practice site.
+plugin only, without the files that set up the practice site. To install it on a test
+site without Git, take the ZIP from [Releases](https://github.com/MaxsysLab/max-store/releases).
 
 When it says it is ready, you have a WordPress on your own machine with WooCommerce and
 Max Store switched on. It is a practice site: it is gone when you stop it, so you can
