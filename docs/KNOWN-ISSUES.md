@@ -264,14 +264,22 @@ them), the two roles and the two pages stay behind.
 **By reading.** **First issue,** with one decision to write down first: what is
 removed and what is kept.
 
-### 19. The portal's text cannot be translated, and there is no `readme.txt`
+### 19. The portal's text cannot be translated
 
-Most of the portal's labels are plain text inside the template and the script. The
-WordPress plugin directory needs a `readme.txt` in its own format.
+Most of the portal's labels are plain text inside the template and the script.
 
-**First issue** for the readme; the translations are a longer job.
+This is a longer job than a first issue. Talk the approach over in the issue before
+starting. The other half of this entry, the missing `readme.txt`, was closed in 2.1.3.
 
 ## Closed
+
+### Closed in 2.1.3
+
+- **There was no `readme.txt`.** The WordPress plugin directory needs one in its own
+  format. It is in the repository now: the first contribution to Max Store from outside
+  the lab ([pull request 20](https://github.com/MaxsysLab/max-store/pull/20)), read
+  against the plugin statement by statement before it was merged. This was half of
+  entry 19. The other half, the portal's translation, is still open above.
 
 ### Closed in 2.1.1
 
