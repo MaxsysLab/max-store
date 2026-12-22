@@ -11,8 +11,8 @@ They need a WordPress where two folders are mounted:
   script look inside the site and create a user or an order. **Never install it on a
   real site**: it opens routes that need no sign-in.
 
-With the WordPress Playground command-line tool (`@wp-playground/cli`), from the
-plugin's folder:
+With the WordPress Playground command-line tool (`@wp-playground/cli`), from a clone of
+this repository (the ZIP from GitHub's Code button leaves the tests out):
 
 ```bash
 npx @wp-playground/cli server --port 9400 \

@@ -4,6 +4,7 @@
 # Prints PASS or FAIL for each case and ends with the counts; exit 1 if any failed.
 U="${1:?usage: run.sh <base-url>}"; AJAX="$U/wp-admin/admin-ajax.php"; T="$U/wp-json/mstest/v1"
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
+curl -s -o /dev/null -m 120 "$U/"   # Playground redirects a new site's very first request
 RUN="$(date +%s)"; PW="Vendor-Pass-${RUN}"   # a throwaway password for throwaway accounts
 pass=0; fail=0; failed=(); known=0
 ok()   { pass=$((pass+1)); echo "PASS  $1"; }

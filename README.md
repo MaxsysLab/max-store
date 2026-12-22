@@ -12,14 +12,19 @@ learn.
 
 ## Try it in a few minutes
 
-You need Node.js and nothing else. From this folder:
+You need Git and Node.js:
 
 ```bash
+git clone https://github.com/MaxsysLab/max-store.git
+cd max-store
 npx @wp-playground/cli server --port 9400 \
   --mount "$PWD:/wordpress/wp-content/plugins/max-store" \
   --mount "$PWD/tests/mu-plugins:/wordpress/wp-content/mu-plugins" \
   --blueprint tests/blueprint.json
 ```
+
+Clone it rather than downloading the ZIP from GitHub's Code button: the ZIP holds the
+plugin only, without the files that set up the practice site.
 
 When it says it is ready, you have a WordPress on your own machine with WooCommerce and
 Max Store switched on. It is a practice site: it is gone when you stop it, so you can
